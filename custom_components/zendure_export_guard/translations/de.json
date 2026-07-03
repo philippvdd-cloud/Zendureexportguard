@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zendure Export Guard",
+        "description": "{count} Zendure-Gerät(e) gefunden: {devices}. Export Guard passt ausschließlich die 'Energie Export'-Einstellung (grid_reverse) an, sobald eine Batterie voll ist - Lade-/Entladelimits werden nie angefasst. Fortfahren?"
+      }
+    },
+    "abort": {
+      "no_devices_found": "Es wurden keine Zendure-Geräte mit den benötigten Entities (grid_reverse, electric_level, solar_input_power) gefunden. Stelle sicher, dass die Zendure-Integration bereits eingerichtet ist.",
+      "already_configured": "Export Guard ist bereits konfiguriert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Export-Guard-Einstellungen",
+        "description": "Passe die angenäherte Export-Zielgröße und die als \"voll\" geltende SoC-Schwelle an.",
+        "data": {
+          "target_watts": "Angenäherte Export-Zielgröße bei vollen Batterien (W)",
+          "soc_full_threshold": "Als \"voll\" geltender SoC (%)",
+          "grid_power_entity": "Netzleistungs-Sensor (positiv = Bezug) - Sicherheitsnetz",
+          "grid_power_inverted": "Vorzeichen umkehren (aktivieren, falls dein Sensor positiv = Einspeisung nutzt)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "export_guard_enabled": {
+        "name": "Export Guard aktiv"
+      }
+    },
+    "binary_sensor": {
+      "currently_limiting": {
+        "name": "Begrenzt gerade Export"
+      }
+    }
+  }
+}

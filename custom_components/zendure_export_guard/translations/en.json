@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zendure Export Guard",
+        "description": "Found {count} Zendure device(s): {devices}. Export Guard will only ever adjust their 'Energy Export' (grid_reverse) setting once a battery is full - it never touches charge/discharge limits. Continue?"
+      }
+    },
+    "abort": {
+      "no_devices_found": "No Zendure devices with the required entities (grid_reverse, electric_level, solar_input_power) were found. Make sure the Zendure integration is set up first.",
+      "already_configured": "Export Guard is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Export Guard settings",
+        "description": "Adjust the approximate export target and the SoC level considered \"full\".",
+        "data": {
+          "target_watts": "Approximate export target when batteries are full (W)",
+          "soc_full_threshold": "SoC (%) considered \"full\"",
+          "grid_power_entity": "Grid power sensor (positive = import) - safety net",
+          "grid_power_inverted": "Invert sign (enable if your sensor uses positive = export)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "export_guard_enabled": {
+        "name": "Export Guard active"
+      }
+    },
+    "binary_sensor": {
+      "currently_limiting": {
+        "name": "Currently limiting export"
+      }
+    }
+  }
+}
